@@ -4,11 +4,13 @@ function App() {
     const [text, setText] = useState('');
     const [fileContent, setFileContent] = useState('');
 
+    const API_BASE_URL = '/api';
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         
         try {
-            const response = await fetch('http://localhost:5000/api/save', {
+            const response = await fetch(`${API_BASE_URL}/save`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -29,7 +31,7 @@ function App() {
 
     const loadData = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/load');
+            const response = await fetch(`${API_BASE_URL}/load`);
             const data = await response.json();
             setFileContent(data.content || 'Файл пуст');
         } catch (error) {
