@@ -41,7 +41,7 @@ function App() {
 
     return (
         <div>
-            <h1>Frontend v2.0</h1>
+            <h1>Frontend v2.0 test_ansible (another_changed)</h1>
             
             <div>
                 <h2>Отправка данных</h2>
